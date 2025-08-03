@@ -1,0 +1,12 @@
+{
+  "name": "rank-clean-api",
+  "version": "1.0.0",
+  "main": "rank_formatter.js",
+  "scripts": {
+    "start": "node rank_formatter.js"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "node-fetch": "^2.6.1"
+  }
+}
