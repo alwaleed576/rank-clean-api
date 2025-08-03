@@ -2,10 +2,20 @@ const express = require('express');
 const fetch = require('node-fetch');
 const app = express();
 
+async function fetchRank(tag) {
+    const url = `https://api.henrikdev.xyz/valorant/v1/mmr/ap/April/${tag}`;
+    const response = await fetch(url);
+    const data = await response.json();
+    return data;
+}
+
 app.get('/', async (req, res) => {
     try {
-        const response = await fetch('https://api.henrikdev.xyz/valorant/v1/mmr/ap/April/26TH');
-        const data = await response.json();
+        let data = await fetchRank('26TH');
+
+        if (data.status !== 200) {
+            data = await fetchRank('26th');
+        }
 
         if (data.status === 200 && data.data && data.data.currenttierpatched) {
             const rank = data.data.currenttierpatched;
@@ -19,4 +29,4 @@ app.get('/', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Rank formatter live on port ${PORT}`));
+app.listen(PORT, () => console.log(`Rank formatter with fallback live on port ${PORT}`));
